@@ -1,0 +1,520 @@
+/* =====================================================
+   PROFILE PREVIEW - PREMIUM PROFESSIONAL CV DESIGN
+   Optimized for A4 Printing and PDF Export (Light/Dark)
+   ===================================================== */
+
+/* PAGE AREA */
+.cv-preview-shell {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 0 80px;
+}
+
+/* MAIN CV PAPER */
+.cv-paper {
+  width: 210mm; /* A4 Width */
+  min-height: 297mm; /* A4 Height */
+  background: #ffffff !important;
+  color: #111827 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+  font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+  border-radius: 12px;
+}
+
+.cv-modern-paper {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 297mm;
+  background: #ffffff !important;
+}
+
+/* LEFT SIDEBAR */
+.cv-modern-sidebar {
+  background: #f8fafc !important;
+  padding: 40px 25px;
+  border-right: 1px solid #e2e8f0;
+  color: #334155 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.cv-modern-photo {
+  width: 110px;
+  height: 110px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0f172a;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  align-self: center;
+  margin-bottom: 10px;
+}
+
+.cv-modern-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cv-modern-photo span {
+  font-size: 44px;
+  font-weight: 800;
+}
+
+.cv-side-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-side-block h3 {
+  margin: 0 0 12px;
+  color: #0f172a !important;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 6px;
+}
+
+.cv-side-block p {
+  margin: 0 0 8px;
+  color: #475569 !important;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.cv-side-block p strong {
+  color: #0f172a;
+}
+
+.cv-contact-item {
+  margin-bottom: 10px !important;
+}
+
+.cv-contact-email {
+  word-break: break-all;
+}
+
+/* SIDEBAR BADGES */
+.cv-sidebar-badges-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cv-sidebar-badge {
+  background: rgba(15, 23, 42, 0.06) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  transition: all 0.2s ease;
+}
+
+.cv-badge-availability {
+  background: rgba(217, 119, 6, 0.08) !important;
+  color: #b45309 !important;
+  border-color: rgba(217, 119, 6, 0.12);
+}
+
+.cv-badge-empty {
+  background: transparent !important;
+  border: 1px dashed #cbd5e1;
+  color: #64748b !important;
+  font-style: italic;
+}
+
+.cv-link-text {
+  word-break: break-all;
+  font-size: 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.cv-link-text a {
+  color: #2563eb !important;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cv-link-text a:hover {
+  text-decoration: underline;
+}
+
+.cv-muted-text {
+  color: #64748b;
+  font-style: italic;
+  font-size: 12px;
+}
+
+/* RIGHT CONTENT */
+.cv-modern-main {
+  padding: 45px 48px;
+  background: #ffffff !important;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.cv-modern-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 20px;
+}
+
+.cv-modern-header h1 {
+  margin: 0;
+  color: #0f172a !important;
+  font-size: 38px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.cv-modern-header h2 {
+  margin: 0;
+  color: #0f766e !important;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.cv-profile-summary {
+  margin: 10px 0 0;
+  color: #475569 !important;
+  font-size: 14.5px;
+  line-height: 1.65;
+  font-weight: 450;
+}
+
+.cv-modern-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-modern-section h3 {
+  margin: 0 0 16px;
+  color: #0f172a !important;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cv-modern-section h3::after {
+  content: "";
+  height: 2px;
+  flex: 1;
+  background: #f1f5f9;
+}
+
+/* EDUCATION */
+.cv-education-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cv-education-university {
+  font-size: 16px;
+  color: #0f172a !important;
+  font-weight: 700;
+}
+
+.cv-education-speciality {
+  font-size: 14.5px;
+  color: #2563eb !important;
+  font-weight: 600;
+}
+
+.cv-education-level {
+  font-size: 13px;
+  color: #475569;
+}
+
+.cv-education-level strong {
+  color: #0f172a;
+}
+
+.cv-education-desc {
+  margin: 6px 0 0;
+  color: #334155 !important;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* EXPERIENCE */
+.cv-experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.cv-modern-experience {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.cv-modern-experience:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.cv-modern-experience-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cv-modern-experience-head h4 {
+  margin: 0 0 2px;
+  color: #0f172a !important;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.cv-experience-company {
+  margin: 0;
+  color: #2563eb !important;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+.cv-experience-duration {
+  font-size: 13px;
+  color: #64748b !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cv-experience-description {
+  margin: 2px 0 0;
+  color: #334155 !important;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cv-modern-certificate {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: #0f766e !important;
+  background: rgba(15, 118, 110, 0.06) !important;
+  padding: 8px 14px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  border: 1px solid rgba(15, 118, 110, 0.1);
+}
+
+.cv-modern-certificate strong {
+  color: #0f766e;
+}
+
+.cv-muted {
+  color: #64748b;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* SKILLS TAGS */
+.cv-modern-skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cv-modern-skill-pill {
+  background: rgba(37, 99, 235, 0.08) !important;
+  color: #1d4ed8 !important;
+  border: 1px solid rgba(37, 99, 235, 0.12) !important;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13.5px !important;
+  font-weight: 600;
+  display: inline-block;
+  transition: all 0.2s ease;
+}
+
+/* STRENGTHS LIST */
+.cv-modern-strengths {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cv-modern-strengths li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #334155 !important;
+}
+
+.strength-bullet {
+  color: #0f766e;
+  font-weight: 900;
+  font-size: 16px;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+/* PRINT OPTIMIZATIONS */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .sp-page, .sp-main, .cv-preview-shell {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: white !important;
+    width: 100% !important;
+  }
+
+  .cv-paper {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  .cv-modern-paper {
+    min-height: 100vh;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* FORCE WHITE IN DARK MODE AND ENSURE READABILITY */
+body.dark-mode .cv-paper,
+body.dark-mode .cv-paper *,
+body.dark-mode .cv-modern-main,
+body.dark-mode .cv-modern-main *,
+body.dark-mode .cv-modern-sidebar,
+body.dark-mode .cv-modern-sidebar * {
+  background: transparent;
+  color: #334155 !important;
+  opacity: 1 !important;
+}
+
+body.dark-mode .cv-paper,
+body.dark-mode .cv-modern-paper {
+  background: #ffffff !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-mode .cv-modern-sidebar {
+  background: #f8fafc !important;
+  border-right: 1px solid #e2e8f0 !important;
+}
+
+body.dark-mode .cv-modern-photo {
+  background: #0f172a !important;
+}
+
+body.dark-mode .cv-modern-photo span {
+  color: #ffffff !important;
+}
+
+body.dark-mode .cv-paper h1,
+body.dark-mode .cv-paper h3,
+body.dark-mode .cv-paper h4,
+body.dark-mode .cv-education-university,
+body.dark-mode .cv-modern-experience-head h4,
+body.dark-mode .cv-side-block h3,
+body.dark-mode .cv-side-block h3 *,
+body.dark-mode .cv-paper p strong {
+  color: #0f172a !important;
+}
+
+body.dark-mode .cv-paper h2,
+body.dark-mode .cv-modern-header h2,
+body.dark-mode .strength-bullet,
+body.dark-mode .cv-modern-certificate,
+body.dark-mode .cv-modern-certificate strong {
+  color: #0f766e !important;
+}
+
+body.dark-mode .cv-education-speciality,
+body.dark-mode .cv-experience-company,
+body.dark-mode .cv-link-text a {
+  color: #2563eb !important;
+}
+
+body.dark-mode .cv-experience-duration,
+body.dark-mode .cv-muted-text,
+body.dark-mode .cv-muted,
+body.dark-mode .cv-badge-empty {
+  color: #64748b !important;
+}
+
+body.dark-mode .cv-sidebar-badge {
+  background: rgba(15, 23, 42, 0.06) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+body.dark-mode .cv-badge-availability {
+  background: rgba(217, 119, 6, 0.08) !important;
+  color: #b45309 !important;
+  border-color: rgba(217, 119, 6, 0.12) !important;
+}
+
+body.dark-mode .cv-modern-skill-pill {
+  background: rgba(37, 99, 235, 0.08) !important;
+  color: #1d4ed8 !important;
+  border: 1px solid rgba(37, 99, 235, 0.12) !important;
+}
+
+/* Secondary Accents (Blue) for Experience/Education dates */
+.print-area .cv-education-speciality,
+.print-area .cv-experience-company,
+.company-cv-print-area .cv-education-speciality,
+.company-cv-print-area .cv-experience-company,
+body.dark-mode .cv-education-speciality,
+body.dark-mode .cv-experience-company {
+  color: #2563eb !important;
+}

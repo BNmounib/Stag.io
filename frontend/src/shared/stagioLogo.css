@@ -1,0 +1,214 @@
+/* =========================================
+   STAG.IO IMAGE LOGO COMPONENT
+========================================= */
+
+.stagio-logo {
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  text-align: left;
+  font-family: inherit;
+}
+
+.stagio-logo:disabled {
+  cursor: default;
+}
+
+.stagio-logo.clickable {
+  cursor: pointer;
+}
+
+.stagio-logo-img {
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  background: transparent !important;
+  filter: drop-shadow(0 12px 26px rgba(34, 197, 94, 0.34));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.stagio-logo-text h2 {
+  margin: 0;
+  color: #ffffff;
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: -0.7px;
+}
+
+.stagio-logo-text h2 span {
+  background: linear-gradient(135deg, #22c55e, #a3e635);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stagio-logo-text p {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.74);
+  font-weight: 800;
+}
+
+/* =========================================
+   SIDEBAR SIZE
+========================================= */
+
+.stagio-logo-sidebar {
+  gap: 13px;
+}
+
+.stagio-logo-sidebar .stagio-logo-img {
+  width: 64px;
+  height: 64px;
+}
+
+.stagio-logo-sidebar .stagio-logo-text h2 {
+  font-size: 26px;
+}
+
+.stagio-logo-sidebar .stagio-logo-text p {
+  font-size: 12.5px;
+}
+
+/* =========================================
+   WELCOME PAGE SIZE
+========================================= */
+
+.stagio-logo-welcome {
+  gap: 22px;
+  justify-content: center;
+}
+
+.stagio-logo-welcome .stagio-logo-img {
+  width: 135px;
+  height: 135px;
+  filter: drop-shadow(0 22px 44px rgba(34, 197, 94, 0.42));
+}
+
+.stagio-logo-welcome .stagio-logo-text h2 {
+  font-size: clamp(72px, 10vw, 128px);
+  letter-spacing: -0.075em;
+}
+
+.stagio-logo-welcome .stagio-logo-text p {
+  margin-top: 16px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Hover */
+.stagio-logo.clickable:hover .stagio-logo-img {
+  transform: translateY(-3px) scale(1.06);
+  filter: drop-shadow(0 26px 54px rgba(34, 197, 94, 0.52));
+}
+
+.stagio-logo.clickable:hover .stagio-logo-text h2 {
+  color: #ffffff;
+}
+
+/* =========================================
+   SIDEBAR BRAND FIXES
+========================================= */
+
+.sdbar-brand .stagio-logo,
+.company-brand .stagio-logo,
+.admin-brand .stagio-logo {
+  width: 100%;
+}
+
+.sdbar-brand .stagio-logo-text h2,
+.company-brand .stagio-logo-text h2,
+.admin-brand .stagio-logo-text h2 {
+  color: #ffffff !important;
+}
+
+.sdbar-brand .stagio-logo-text h2 span,
+.company-brand .stagio-logo-text h2 span,
+.admin-brand .stagio-logo-text h2 span {
+  background: linear-gradient(135deg, #bbf7d0, #a3e635) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+.sdbar-brand .stagio-logo-text p,
+.company-brand .stagio-logo-text p,
+.admin-brand .stagio-logo-text p {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* Dark mode */
+body.dark-mode .stagio-logo-text h2 {
+  color: #ffffff;
+}
+
+body.dark-mode .stagio-logo-text p {
+  color: #cbd5e1;
+}
+
+/* Responsive welcome */
+@media (max-width: 700px) {
+  }
+/* =========================================
+   FINAL LOGO SIZE + VISIBILITY FIX
+========================================= */
+
+.stagio-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  overflow: visible !important;
+}
+
+.stagio-logo-img {
+  display: block !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  filter: drop-shadow(0 10px 22px rgba(34, 197, 94, 0.45)) !important;
+}
+
+/* Welcome page: كبر اللوغو */
+.stagio-logo-welcome .stagio-logo-img {
+  width: 190px !important;
+  height: 190px !important;
+  min-width: 190px !important;
+}
+
+/* Welcome text */
+.stagio-logo-welcome .stagio-logo-text h2 {
+  font-size: clamp(82px, 11vw, 145px) !important;
+  line-height: 0.9 !important;
+}
+
+.stagio-logo-welcome .stagio-logo-text p {
+  font-size: 15px !important;
+  margin-top: 18px !important;
+}
+
+/* Sidebar: خلي اللوغو يبان */
+.stagio-logo-sidebar .stagio-logo-img {
+  width: 78px !important;
+  height: 78px !important;
+  min-width: 78px !important;
+  filter:
+    drop-shadow(0 0 2px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 12px 22px rgba(0, 0, 0, 0.22)) !important;
+}
+
+.stagio-logo-sidebar .stagio-logo-text h2 {
+  font-size: 27px !important;
+}
+
+.stagio-logo-sidebar .stagio-logo-text p {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  }

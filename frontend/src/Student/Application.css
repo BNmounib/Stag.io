@@ -1,0 +1,889 @@
+/* =====================================================
+   STUDENT APPLICATIONS PAGE
+   Offers-like cards + application details modal
+   ===================================================== */
+
+.app-search {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(45, 90, 71, 0.11);
+  border-radius: 18px;
+  transition: all 0.3s ease;
+}
+
+.app-search:focus-within {
+  border-color: rgba(37, 99, 235, 0.42);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+}
+
+.app-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #203c31;
+  font-size: 15px;
+}
+
+.app-search input::placeholder {
+  color: #7a8a82;
+}
+
+/* Filter order:
+   All | Accepted | Interview | Rejected | Pending | Saved
+*/
+.app-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.app-filter-btn {
+  border: 1px solid rgba(45, 90, 71, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 12px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #2d5a47;
+  font-weight: 800;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px rgba(31, 64, 49, 0.05);
+}
+
+.app-filter-btn:hover {
+  background: rgba(45, 90, 71, 0.08);
+  transform: translateY(-2px);
+}
+
+.app-filter-btn.active {
+  background: linear-gradient(135deg, #14213d, #1f344f);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 10px 24px rgba(20, 33, 61, 0.22);
+}
+
+.app-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Cards like Offers */
+.app-offer-style-card {
+  position: relative;
+  padding: 26px 24px 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  border-radius: 24px;
+  cursor: pointer;
+  overflow: hidden;
+  border: 1px solid rgba(45, 90, 71, 0.10) !important;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.app-offer-style-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #8b5cf6, #10b981);
+  opacity: 0.95;
+}
+
+.app-offer-style-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 44px rgba(31, 64, 49, 0.12) !important;
+  border-color: rgba(37, 99, 235, 0.22) !important;
+}
+
+.app-card-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.app-card-title {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.app-card-title h3,
+.app-card p {
+  margin: 0;
+}
+
+.app-card-title h3 {
+  color: #18382c;
+  font-weight: 950;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.app-company-name {
+  color: #64748b;
+  margin-top: 7px !important;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.app-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.app-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-skill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.app-skill-row span {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.10);
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.app-skill-row span:nth-child(2) {
+  background: rgba(124, 58, 237, 0.10);
+  color: #7c3aed;
+}
+
+.app-skill-row span:nth-child(3) {
+  background: rgba(16, 185, 129, 0.10);
+  color: #047857;
+}
+
+.app-note-preview {
+  margin-top: 16px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  color: #64748b;
+  background: rgba(15, 23, 42, 0.03);
+  border: 1px solid rgba(45, 90, 71, 0.08);
+  line-height: 1.55;
+}
+
+.app-note-preview strong {
+  color: #18382c;
+}
+
+.app-interview-preview {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  display: grid;
+  gap: 4px;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.13);
+}
+
+.app-interview-preview span {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.app-interview-preview strong {
+  color: #1e3a8a;
+  font-size: 13px;
+}
+
+.app-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.app-match-chip {
+  display: inline-flex;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #047857;
+  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid rgba(16, 185, 129, 0.18);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* Modal */
+.app-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(8px);
+}
+
+.app-modal {
+  width: min(100%, 920px);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 28px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid rgba(45, 90, 71, 0.12);
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.26);
+}
+
+.app-modal::-webkit-scrollbar {
+  width: 8px;
+}
+
+.app-modal::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(100, 116, 139, 0.34);
+}
+
+.app-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.app-modal-kicker {
+  margin: 0 0 10px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.app-modal-head h2 {
+  margin: 0 0 8px;
+  color: #18382c;
+  font-size: 32px;
+  line-height: 1.05;
+  font-weight: 950;
+  letter-spacing: -0.04em;
+}
+
+.app-modal-head p {
+  margin: 0;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.app-modal-close {
+  border: none;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  background: #14213d;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 850;
+}
+
+.app-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.app-detail-box {
+  min-height: 94px;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f8fbff, #f2f8f5);
+  border: 1px solid rgba(45, 90, 71, 0.10);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.app-detail-box span {
+  margin-bottom: 8px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.app-detail-box strong,
+.app-detail-box a {
+  color: #1e3a8a;
+  font-size: 15px;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.app-detail-status-box {
+  justify-content: center;
+}
+
+.app-status-wrap {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+}
+
+.app-status-wrap-modal {
+  margin-top: 2px;
+}
+
+.app-modal-section {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.025);
+  border: 1px solid rgba(45, 90, 71, 0.08);
+}
+
+.app-modal-section h3 {
+  margin: 0 0 10px;
+  color: #18382c;
+  font-size: 16px;
+  font-weight: 950;
+}
+
+.app-modal-section p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.app-modal-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.app-modal-skills span {
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.10);
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.app-modal-section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.app-modal-section-head h3 {
+  margin: 0;
+}
+
+.app-modal-section-head span {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.10);
+  color: #2563eb;
+  font-weight: 900;
+  font-size: 12px;
+}
+
+.app-interview-section {
+  background: rgba(37, 99, 235, 0.055);
+  border-color: rgba(37, 99, 235, 0.12);
+}
+
+.app-interview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.app-interview-grid div {
+  padding: 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(37, 99, 235, 0.10);
+}
+
+.app-interview-grid strong {
+  display: block;
+  color: #18382c;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.app-interview-grid span,
+.app-interview-grid a {
+  color: #2563eb;
+  font-weight: 750;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-interview-message {
+  margin-top: 14px !important;
+  color: #475569 !important;
+}
+
+/* =====================================================
+   DARK MODE
+   ===================================================== */
+
+body.dark-mode .app-search {
+  background: linear-gradient(145deg, #20212d 0%, #151622 100%) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark-mode .app-search input {
+  color: #ffffff !important;
+}
+
+body.dark-mode .app-search input::placeholder {
+  color: #8b93a8 !important;
+}
+
+body.dark-mode .app-filter-btn {
+  background: #1b1c29 !important;
+  color: #c8cedd !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: none !important;
+}
+
+body.dark-mode .app-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .app-filter-btn.active {
+  background: #f4f5fb !important;
+  color: #11121c !important;
+}
+
+body.dark-mode .app-offer-style-card {
+  background:
+    radial-gradient(circle at top right, rgba(79, 124, 255, 0.10), transparent 34%),
+    linear-gradient(145deg, #20212d 0%, #151622 100%) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.30) !important;
+}
+
+body.dark-mode .app-card-title h3,
+body.dark-mode .app-note-preview strong,
+body.dark-mode .app-modal-head h2,
+body.dark-mode .app-modal-section h3,
+body.dark-mode .app-detail-box strong,
+body.dark-mode .app-interview-grid strong {
+  color: #ffffff !important;
+}
+
+body.dark-mode .app-company-name,
+body.dark-mode .app-meta,
+body.dark-mode .app-note-preview,
+body.dark-mode .app-modal-kicker,
+body.dark-mode .app-modal-head p,
+body.dark-mode .app-modal-section p {
+  color: #aeb4c4 !important;
+}
+
+body.dark-mode .app-note-preview,
+body.dark-mode .app-interview-preview,
+body.dark-mode .app-modal-section {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark-mode .app-modal-overlay {
+  background: rgba(4, 6, 14, 0.78) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+body.dark-mode .app-modal {
+  background:
+    radial-gradient(circle at top right, rgba(79, 124, 255, 0.12), transparent 34%),
+    linear-gradient(145deg, #20212d 0%, #151622 100%) !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.58) !important;
+}
+
+body.dark-mode .app-modal-close {
+  background: #1b1c29 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+body.dark-mode .app-detail-box,
+body.dark-mode .app-interview-grid div {
+  background: linear-gradient(145deg, #252635 0%, #1b1c29 100%) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark-mode .app-detail-box span {
+  color: #aeb8ce !important;
+}
+
+body.dark-mode .app-detail-box a,
+body.dark-mode .app-interview-grid a,
+body.dark-mode .app-interview-grid span {
+  color: #93c5fd !important;
+}
+
+body.dark-mode .app-modal-skills span,
+body.dark-mode .app-skill-row span {
+  background: rgba(79, 124, 255, 0.16) !important;
+  color: #dbe6ff !important;
+  border: 1px solid rgba(79, 124, 255, 0.24) !important;
+}
+
+/* =====================================================
+   STATUS BADGES FIX
+   Works for both possible StatusBadge class styles:
+   .ui-status and .status-badge
+   ===================================================== */
+
+.app-status-wrap .ui-status,
+.app-status-wrap .status-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 30px !important;
+  padding: 7px 13px !important;
+  border-radius: 999px !important;
+  font-weight: 900 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.02em !important;
+  border: 1px solid transparent !important;
+  white-space: nowrap !important;
+}
+
+.app-status-wrap-modal .ui-status,
+.app-status-wrap-modal .status-badge {
+  min-width: 130px !important;
+}
+
+/* Generic dark mode status style */
+body.dark-mode .app-status-wrap .ui-status,
+body.dark-mode .app-status-wrap .status-badge {
+  box-shadow: none !important;
+}
+
+/* Accepted */
+body.dark-mode .app-status-wrap .ui-status.accepted,
+body.dark-mode .app-status-wrap .status-badge.accepted,
+body.dark-mode .app-status-wrap .accepted {
+  background: rgba(34, 197, 94, 0.18) !important;
+  color: #bbf7d0 !important;
+  border-color: rgba(34, 197, 94, 0.30) !important;
+}
+
+/* Pending */
+body.dark-mode .app-status-wrap .ui-status.pending,
+body.dark-mode .app-status-wrap .status-badge.pending,
+body.dark-mode .app-status-wrap .pending {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: #fde68a !important;
+  border-color: rgba(245, 158, 11, 0.30) !important;
+}
+
+/* Rejected */
+body.dark-mode .app-status-wrap .ui-status.rejected,
+body.dark-mode .app-status-wrap .status-badge.rejected,
+body.dark-mode .app-status-wrap .rejected {
+  background: rgba(239, 68, 68, 0.18) !important;
+  color: #fecaca !important;
+  border-color: rgba(239, 68, 68, 0.30) !important;
+}
+
+/* Interview */
+body.dark-mode .app-status-wrap .ui-status.interview,
+body.dark-mode .app-status-wrap .status-badge.interview,
+body.dark-mode .app-status-wrap .interview {
+  background: rgba(59, 130, 246, 0.18) !important;
+  color: #bfdbfe !important;
+  border-color: rgba(59, 130, 246, 0.30) !important;
+}
+
+/* Saved */
+body.dark-mode .app-status-wrap .ui-status.saved,
+body.dark-mode .app-status-wrap .status-badge.saved,
+body.dark-mode .app-status-wrap .saved {
+  background: rgba(168, 85, 247, 0.18) !important;
+  color: #e9d5ff !important;
+  border-color: rgba(168, 85, 247, 0.30) !important;
+}
+
+/* Light mode status helper */
+body:not(.dark-mode) .app-status-wrap .ui-status.saved,
+body:not(.dark-mode) .app-status-wrap .status-badge.saved,
+body:not(.dark-mode) .app-status-wrap .saved {
+  background: rgba(168, 85, 247, 0.12) !important;
+  color: #7e22ce !important;
+  border-color: rgba(168, 85, 247, 0.18) !important;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 980px) {
+  }
+
+@media (max-width: 640px) {
+  }
+/* =====================================================
+   STUDENT APPLICATIONS - BIG SEARCH BAR
+   Same style as Offers search, without filter button
+   ===================================================== */
+
+.app-search-field {
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 64px !important;
+  border-radius: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 18px !important;
+  margin: 22px 0 22px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(45, 90, 71, 0.12) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 14px 34px rgba(31, 64, 49, 0.075) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+.app-search-icon {
+  flex: 0 0 auto !important;
+  margin-right: 12px !important;
+  color: #2d5a47 !important;
+  opacity: 0.8 !important;
+}
+
+.app-search-field input {
+  flex: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  color: #203c31 !important;
+  font-size: 16px !important;
+  font-weight: 650 !important;
+}
+
+.app-search-field input::placeholder {
+  color: #7b8d84 !important;
+}
+
+.app-search-field:focus-within {
+  border-color: rgba(37, 99, 235, 0.42) !important;
+  box-shadow:
+    0 14px 34px rgba(31, 64, 49, 0.075),
+    0 0 0 4px rgba(37, 99, 235, 0.08) !important;
+}
+
+/* Dark mode */
+body.dark-mode .app-search-field {
+  background:
+    radial-gradient(circle at top right, rgba(79, 124, 255, 0.10), transparent 34%),
+    linear-gradient(145deg, #20212d 0%, #151622 100%) !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.30) !important;
+}
+
+body.dark-mode .app-search-field input {
+  color: #ffffff !important;
+}
+
+body.dark-mode .app-search-field input::placeholder {
+  color: #aeb4c4 !important;
+}
+
+body.dark-mode .app-search-icon {
+  color: #7dd3fc !important;
+  opacity: 1 !important;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  }
+.app-apply-btn {
+  white-space: nowrap;
+}
+
+.app-modal-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+/* Completed status should look exactly like accepted */
+.app-status-wrap .ui-status.completed,
+.app-status-wrap .status-badge.completed,
+.app-status-wrap .completed,
+.app-status-wrap .ui-status.accepted,
+.app-status-wrap .status-badge.accepted,
+.app-status-wrap .accepted {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  border-color: #bbf7d0 !important;
+}
+
+/* Dark mode */
+body.dark-mode .app-status-wrap .ui-status.completed,
+body.dark-mode .app-status-wrap .status-badge.completed,
+body.dark-mode .app-status-wrap .completed,
+body.dark-mode .app-status-wrap .ui-status.accepted,
+body.dark-mode .app-status-wrap .status-badge.accepted,
+body.dark-mode .app-status-wrap .accepted {
+  background: rgba(34, 197, 94, 0.18) !important;
+  color: #bbf7d0 !important;
+  border-color: rgba(34, 197, 94, 0.30) !important;
+}
+/* =====================================================
+   STUDENT APPLICATION STATUS COLORS
+   accepted/completed green, pending orange, rejected red,
+   interview blue, saved yellow
+   ===================================================== */
+
+/* Accepted / Completed -> Green */
+.app-status-wrap .accepted,
+.app-status-wrap .completed,
+.app-status-wrap .ui-status.accepted,
+.app-status-wrap .ui-status.completed,
+.app-status-wrap .status-badge.accepted,
+.app-status-wrap .status-badge.completed,
+.app-status-wrap [class*="accepted"],
+.app-status-wrap [class*="completed"] {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  border: 1px solid #bbf7d0 !important;
+}
+
+/* Pending -> Orange */
+.app-status-wrap .pending,
+.app-status-wrap .ui-status.pending,
+.app-status-wrap .status-badge.pending,
+.app-status-wrap [class*="pending"] {
+  background: #ffedd5 !important;
+  color: #c2410c !important;
+  border: 1px solid #fed7aa !important;
+}
+
+/* Rejected -> Red */
+.app-status-wrap .rejected,
+.app-status-wrap .ui-status.rejected,
+.app-status-wrap .status-badge.rejected,
+.app-status-wrap [class*="rejected"] {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+  border: 1px solid #fecaca !important;
+}
+
+/* Interview -> Blue */
+.app-status-wrap .interview,
+.app-status-wrap .ui-status.interview,
+.app-status-wrap .status-badge.interview,
+.app-status-wrap [class*="interview"] {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+  border: 1px solid #bfdbfe !important;
+}
+
+/* Saved -> Yellow */
+.app-status-wrap .saved,
+.app-status-wrap .ui-status.saved,
+.app-status-wrap .status-badge.saved,
+.app-status-wrap [class*="saved"] {
+  background: #fef9c3 !important;
+  color: #a16207 !important;
+  border: 1px solid #fde68a !important;
+}
+
+/* Dark mode */
+body.dark-mode .app-status-wrap .accepted,
+body.dark-mode .app-status-wrap .completed,
+body.dark-mode .app-status-wrap .ui-status.accepted,
+body.dark-mode .app-status-wrap .ui-status.completed,
+body.dark-mode .app-status-wrap .status-badge.accepted,
+body.dark-mode .app-status-wrap .status-badge.completed,
+body.dark-mode .app-status-wrap [class*="accepted"],
+body.dark-mode .app-status-wrap [class*="completed"] {
+  background: rgba(34, 197, 94, 0.18) !important;
+  color: #bbf7d0 !important;
+  border: 1px solid rgba(34, 197, 94, 0.35) !important;
+}
+
+body.dark-mode .app-status-wrap .pending,
+body.dark-mode .app-status-wrap .ui-status.pending,
+body.dark-mode .app-status-wrap .status-badge.pending,
+body.dark-mode .app-status-wrap [class*="pending"] {
+  background: rgba(249, 115, 22, 0.18) !important;
+  color: #fed7aa !important;
+  border: 1px solid rgba(249, 115, 22, 0.35) !important;
+}
+
+body.dark-mode .app-status-wrap .rejected,
+body.dark-mode .app-status-wrap .ui-status.rejected,
+body.dark-mode .app-status-wrap .status-badge.rejected,
+body.dark-mode .app-status-wrap [class*="rejected"] {
+  background: rgba(239, 68, 68, 0.18) !important;
+  color: #fecaca !important;
+  border: 1px solid rgba(239, 68, 68, 0.35) !important;
+}
+
+body.dark-mode .app-status-wrap .interview,
+body.dark-mode .app-status-wrap .ui-status.interview,
+body.dark-mode .app-status-wrap .status-badge.interview,
+body.dark-mode .app-status-wrap [class*="interview"] {
+  background: rgba(59, 130, 246, 0.18) !important;
+  color: #bfdbfe !important;
+  border: 1px solid rgba(59, 130, 246, 0.35) !important;
+}
+
+body.dark-mode .app-status-wrap .saved,
+body.dark-mode .app-status-wrap .ui-status.saved,
+body.dark-mode .app-status-wrap .status-badge.saved,
+body.dark-mode .app-status-wrap [class*="saved"] {
+  background: rgba(234, 179, 8, 0.18) !important;
+  color: #fef08a !important;
+  border: 1px solid rgba(234, 179, 8, 0.35) !important;
+}

@@ -1,0 +1,185 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  letter-spacing: 0.01em;
+  background: linear-gradient(135deg, #edf5f1 0%, #f6faf8 55%, #eef6f2 100%);
+  color: #14213d;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  line-height: 1.4;
+}
+
+button {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+a {
+  color: inherit;
+}
+
+body.dark-mode {
+  background: linear-gradient(135deg, #0b1220 0%, #0f172a 100%);
+  color: #eaf1ff;
+}
+
+/* =====================================================
+   LIGHT MODE GLOBAL BALANCE
+   Background stays soft off-white.
+   Cards are soft white so they remain visible.
+   Dark mode is not affected.
+   ===================================================== */
+
+/* Main page backgrounds */
+body:not(.dark-mode) .sp-main,
+body:not(.dark-mode) .admin-main,
+body:not(.dark-mode) .company-main {
+  background:
+    radial-gradient(circle at top right, rgba(45, 90, 71, 0.045), transparent 32%),
+    linear-gradient(180deg, #f4faf6 0%, #edf6f1 100%) !important;
+}
+
+body:not(.dark-mode) .sp-page,
+body:not(.dark-mode) .admin-page,
+body:not(.dark-mode) .company-page {
+  background: linear-gradient(135deg, #e7f1ec 0%, #dcece5 100%) !important;
+}
+
+/* Main cards - soft white, not too bright */
+body:not(.dark-mode) .sp-card,
+body:not(.dark-mode) .dash-panel,
+body:not(.dark-mode) .dash-stat,
+body:not(.dark-mode) .dash-profile-box,
+body:not(.dark-mode) .offers-card,
+body:not(.dark-mode) .offers-detail-card,
+body:not(.dark-mode) .offers-recommendation-panel,
+body:not(.dark-mode) .offers-match-panel,
+body:not(.dark-mode) .app-card,
+body:not(.dark-mode) .notif-card,
+body:not(.dark-mode) .notif-summary-card,
+body:not(.dark-mode) .profile-card,
+body:not(.dark-mode) .profile-top-summary,
+body:not(.dark-mode) .profile-completion-box,
+body:not(.dark-mode) .profile-experience-card,
+body:not(.dark-mode) .preview-card,
+body:not(.dark-mode) .preview-card-wrap,
+body:not(.dark-mode) .cv-paper,
+body:not(.dark-mode) .admin-card,
+body:not(.dark-mode) .admin-row-card,
+body:not(.dark-mode) .admin-detail-block,
+body:not(.dark-mode) .admin-doc-paper,
+body:not(.dark-mode) .admin-ring-card,
+body:not(.dark-mode) .admin-skill-card,
+body:not(.dark-mode) .admin-stat-progress-card,
+body:not(.dark-mode) .admin-stat-side-card,
+body:not(.dark-mode) .company-card,
+body:not(.dark-mode) .company-row-card,
+body:not(.dark-mode) .company-preview-box,
+body:not(.dark-mode) .company-summary-card,
+body:not(.dark-mode) .ui-empty-state,
+body:not(.dark-mode) .ui-loading-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(249, 252, 250, 0.88)
+  ) !important;
+  border: 1px solid rgba(45, 90, 71, 0.11) !important;
+  box-shadow: 0 14px 34px rgba(31, 64, 49, 0.085) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+/* Inner cards / boxes - slightly softer than main cards */
+body:not(.dark-mode) .dash-smart-feature,
+body:not(.dark-mode) .dash-other-card,
+body:not(.dark-mode) .cv-experience-card,
+body:not(.dark-mode) .cv-education-box,
+body:not(.dark-mode) .preview-section,
+body:not(.dark-mode) .preview-hero,
+body:not(.dark-mode) .preview-grid span,
+body:not(.dark-mode) .admin-detail-block,
+body:not(.dark-mode) .company-candidate-modal-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.90),
+    rgba(248, 252, 250, 0.86)
+  ) !important;
+  border-color: rgba(45, 90, 71, 0.11) !important;
+}
+
+/* Topbars - soft but still separated from background */
+body:not(.dark-mode) .tpbar-wrap,
+body:not(.dark-mode) .admin-topbar,
+body:not(.dark-mode) .company-topbar,
+body:not(.dark-mode) .notif-header {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(45, 90, 71, 0.11) !important;
+  box-shadow: 0 14px 34px rgba(31, 64, 49, 0.075) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+/* Inputs - less white than cards */
+body:not(.dark-mode) input,
+body:not(.dark-mode) textarea,
+body:not(.dark-mode) select,
+body:not(.dark-mode) .ui-searchbox,
+body:not(.dark-mode) .ui-filter-field input,
+body:not(.dark-mode) .ui-filter-field select,
+body:not(.dark-mode) .admin-search,
+body:not(.dark-mode) .company-input,
+body:not(.dark-mode) .company-textarea,
+body:not(.dark-mode) .offers-searchbox,
+body:not(.dark-mode) .app-search {
+  background: rgba(248, 252, 249, 0.84) !important;
+  border-color: rgba(45, 90, 71, 0.13) !important;
+}
+
+/* Hover - visible but not too bright */
+body:not(.dark-mode) .sp-hover:hover,
+body:not(.dark-mode) .admin-card:hover,
+body:not(.dark-mode) .company-card:hover,
+body:not(.dark-mode) .admin-row-card:hover,
+body:not(.dark-mode) .company-row-card:hover,
+body:not(.dark-mode) .dash-other-card:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(244, 250, 247, 0.92)
+  ) !important;
+  box-shadow: 0 18px 42px rgba(31, 64, 49, 0.11) !important;
+}
+
+/* Small contrast helper for card titles/text */
+body:not(.dark-mode) .sp-card h1,
+body:not(.dark-mode) .sp-card h2,
+body:not(.dark-mode) .sp-card h3,
+body:not(.dark-mode) .admin-card h1,
+body:not(.dark-mode) .admin-card h2,
+body:not(.dark-mode) .admin-card h3,
+body:not(.dark-mode) .company-card h1,
+body:not(.dark-mode) .company-card h2,
+body:not(.dark-mode) .company-card h3 {
+  color: #18382c;
+}

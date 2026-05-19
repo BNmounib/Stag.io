@@ -1,0 +1,179 @@
+/* Modern Student Layout CSS with Enhanced Design */
+
+.sp-page {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e8f2ed 0%, #dfeee8 100%);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.sp-main {
+  flex: 1;
+  padding: 32px;
+  background: linear-gradient(180deg, #f7fbf8 0%, #eef7f2 100%);
+  transition: all 0.3s ease;
+}
+
+.sp-title h1 {
+  margin: 0 0 8px;
+  font-size: 36px;
+  color: #1a3d2e;
+  font-weight: 800;
+}
+
+.sp-title p {
+  margin: 0 0 24px;
+  color: #6b7f6b;
+  font-size: 16px;
+}
+
+.sp-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sp-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2d5a47, #4a9b7a);
+}
+
+.sp-hover {
+  transition: all 0.3s ease;
+}
+
+.sp-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+  border-color: #10b981;
+}
+
+.sp-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sp-btn-primary {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sp-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+.sp-btn-secondary {
+  border: 2px solid rgba(46, 90, 71, 0.2);
+  border-radius: 16px;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2d5a47;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sp-btn-secondary:hover {
+  background: #2d5a47;
+  color: #ffffff;
+}
+
+/* Dark Mode - Enhanced Modern Design */
+body.dark-mode .sp-main {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+}
+
+body.dark-mode .sp-title h1 {
+  color: #f8fafc;
+}
+
+body.dark-mode .sp-title p {
+  color: #94a3b8;
+}
+
+body.dark-mode .sp-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(51, 65, 85, 0.9) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .sp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  border-color: rgba(74, 155, 122, 0.3);
+}
+
+body.dark-mode .sp-btn-secondary {
+  background: linear-gradient(135deg, rgba(51, 65, 85, 0.8) 0%, rgba(71, 85, 105, 0.6) 100%);
+  color: #f1f5f9;
+  border: 2px solid rgba(71, 85, 105, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .sp-btn-secondary:hover {
+  background: linear-gradient(135deg, #2d5a47 0%, #4a9b7a 100%);
+  color: #ffffff;
+  border-color: #4a9b7a;
+  transform: translateY(-2px);
+}
+
+/* Global Print Styles */
+@media print {
+  .sdbar-wrap,
+  .tpbar-wrap,
+  .no-print,
+  button,
+  .profile-actions-row,
+  .dash-actions,
+  .offers-filter-toggle-btn {
+    display: none !important;
+  }
+
+  .sp-page {
+    display: block !important;
+    background: white !important;
+  }
+
+  .sp-main {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: white !important;
+    width: 100% !important;
+  }
+
+  body {
+    background: white !important;
+  }
+}

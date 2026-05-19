@@ -1,0 +1,739 @@
+/* Modern Student Notification CSS with Enhanced Design */
+
+.app-filter-btn {
+  
+  background: rgba(255, 255, 255, 0.9);
+  padding: 12px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  color: #6b7f6b;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.app-filter-btn:hover {
+  background: rgba(46, 90, 71, 0.1);
+  transform: translateY(-1px);
+}
+
+.app-filter-btn.active {
+  background: linear-gradient(135deg, #2d5a47, #3d7a5c);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(46, 90, 71, 0.3);
+  border-color: #2d5a47;
+}
+
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.notif-card {
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 20px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.notif-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.notif-card.unread {
+  border-color: rgba(46, 90, 71, 0.3);
+  background: linear-gradient(135deg, rgba(220, 252, 231, 0.3), rgba(187, 247, 208, 0.3));
+}
+
+.notif-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  display: grid;
+  place-items: center;
+  color: #1e40af;
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.notif-card.unread .notif-icon {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  color: #166534;
+}
+
+.notif-body p {
+  margin: 0 0 8px;
+  color: #1a3d2e;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.notif-body span {
+  color: #6b7f6b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 980px) {
+  }
+
+.notif-summary-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.notif-summary-card {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.notif-summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.notif-summary-card strong {
+  font-size: 32px;
+  color: #1a3d2e;
+  font-weight: 700;
+}
+
+.notif-summary-card span,
+.notif-category {
+  color: #6b7f6b;
+  font-weight: 500;
+}
+
+.notif-filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.notif-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.notif-title-row h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.notif-category {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #2559d6;
+}
+
+body.dark-mode .notif-summary-card strong,
+body.dark-mode .notif-title-row h3 { color: #f3f7ff; }
+body.dark-mode .notif-summary-card span,
+body.dark-mode .notif-body span,
+body.dark-mode .notif-category { color: #9fb0c8; }
+body.dark-mode .notif-icon { background: #17233a; }
+body.dark-mode .notif-category { background: #17233a; }
+
+@media (max-width: 980px) {
+  }
+/* =====================================================
+   Notification card spacing fix
+   ===================================================== */
+
+.notif-card {
+  align-items: flex-start !important;
+}
+
+.notif-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.notif-message {
+  margin: 0 !important;
+  color: #1a3d2e;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.notif-meta-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 18px;
+  margin-top: 2px;
+}
+
+.notif-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.notif-meta-label {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b !important;
+}
+
+.notif-meta-value {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #1e293b !important;
+  line-height: 1.4;
+}
+
+.notif-next-step {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+
+.notif-next-step-value {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #0ea5e9 !important;
+  line-height: 1.45;
+}
+
+.notif-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 4px;
+}
+
+.notif-date {
+  font-size: 14px !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.notif-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.notif-action-btn,
+.notif-read-btn {
+  padding: 8px 14px !important;
+  font-size: 0.85rem !important;
+  white-space: nowrap;
+}
+
+.notif-title-row {
+  margin-bottom: 0 !important;
+}
+
+.notif-title-row h3 {
+  line-height: 1.35;
+}
+
+/* Dark mode */
+body.dark-mode .notif-message {
+  color: #e5eefc !important;
+}
+
+body.dark-mode .notif-meta-item {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+body.dark-mode .notif-meta-label {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .notif-meta-value {
+  color: #f8fafc !important;
+}
+
+body.dark-mode .notif-next-step {
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(14, 165, 233, 0.24);
+}
+
+body.dark-mode .notif-next-step-value {
+  color: #7dd3fc !important;
+}
+
+body.dark-mode .notif-footer {
+  border-top-color: rgba(148, 163, 184, 0.18);
+}
+
+body.dark-mode .notif-date {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #cbd5e1 !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .notif-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .notif-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+  }
+
+  .notif-meta-details {
+    grid-template-columns: 1fr;
+  }
+
+  .notif-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .notif-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .notif-date {
+    width: fit-content;
+  }
+}
+/* =====================================================
+   Notification delete buttons
+   ===================================================== */
+
+.notif-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sp-btn-danger,
+.notif-delete-btn {
+  border: none;
+  cursor: pointer;
+  font-weight: 800;
+  transition: 0.25s ease;
+}
+
+.sp-btn-danger {
+  border-radius: 14px;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(239, 68, 68, 0.24);
+}
+
+.sp-btn-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(239, 68, 68, 0.30);
+}
+
+.sp-btn-danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.notif-delete-btn {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  border-radius: 12px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.notif-delete-btn:hover {
+  background: #fecaca;
+  transform: translateY(-1px);
+}
+
+body.dark-mode .notif-delete-btn {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fecaca;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+body.dark-mode .notif-delete-btn:hover {
+  background: rgba(239, 68, 68, 0.24);
+}
+
+body.dark-mode .sp-btn-danger {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+}
+
+/* =====================================================
+   Student Interview Details Modal Styles (Redesign)
+   ===================================================== */
+
+/* Backdrop */
+.interview-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 16px;
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Modal Card */
+.interview-modal-card {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Header */
+.interview-modal-header {
+  padding: 24px 28px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #ffffff;
+  position: relative;
+}
+
+.interview-modal-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.02em;
+}
+
+.interview-modal-subtitle {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Close X */
+.interview-modal-close-x {
+  background: #f1f5f9;
+  border: none;
+  color: #64748b;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.interview-modal-close-x:hover {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+/* Body */
+.interview-modal-body {
+  padding: 28px;
+  max-height: 70vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #ffffff;
+}
+
+/* Field Card / Section */
+.interview-field-card {
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.interview-field-card:hover {
+  border-color: #cbd5e1;
+}
+
+.interview-field-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.interview-field-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+/* Highlights */
+.interview-highlight-green {
+  border-left: 4px solid #22c55e;
+}
+
+/* Details Grid */
+.interview-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Green Link Button */
+.interview-link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #22c55e;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+}
+
+.interview-link-button:hover {
+  background: #16a34a;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(34, 197, 94, 0.3);
+}
+
+/* Description Message */
+.interview-message-card {
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.interview-message-card p {
+  margin: 0;
+  font-size: 14px;
+  font-style: italic;
+  color: #166534;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* Footer */
+.interview-modal-footer {
+  padding: 20px 28px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: flex-end;
+  background: #ffffff;
+}
+
+/* Close Button */
+.interview-btn-close {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.interview-btn-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+
+/* =====================================================
+   DARK MODE SELECTORS (Accent Blue #3b82f6)
+   ===================================================== */
+
+body.dark-mode .interview-modal-card {
+  background: #0f172a;
+  border-color: #1e293b;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .interview-modal-header {
+  background: #0f172a;
+  border-bottom-color: #1e293b;
+}
+
+body.dark-mode .interview-modal-title {
+  color: #f8fafc;
+}
+
+body.dark-mode .interview-modal-subtitle {
+  color: #94a3b8;
+}
+
+body.dark-mode .interview-modal-close-x {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+body.dark-mode .interview-modal-close-x:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+body.dark-mode .interview-modal-body {
+  background: #0f172a;
+}
+
+body.dark-mode .interview-field-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-mode .interview-field-card:hover {
+  border-color: #475569;
+}
+
+body.dark-mode .interview-field-label {
+  color: #94a3b8;
+}
+
+body.dark-mode .interview-field-value {
+  color: #f8fafc;
+}
+
+body.dark-mode .interview-highlight-green {
+  border-left-color: #3b82f6; /* Blue in dark mode */
+}
+
+/* Blue Link Button */
+body.dark-mode .interview-link-button {
+  background: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+body.dark-mode .interview-link-button:hover {
+  background: #2563eb;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
+}
+
+/* Blue Message Card */
+body.dark-mode .interview-message-card {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.24);
+}
+
+body.dark-mode .interview-message-card p {
+  color: #93c5fd;
+}
+
+body.dark-mode .interview-modal-footer {
+  background: #0f172a;
+  border-top-color: #1e293b;
+}
+
+body.dark-mode .interview-btn-close {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+body.dark-mode .interview-btn-close:hover {
+  background: #334155;
+  color: #ffffff;
+}

@@ -1,0 +1,677 @@
+/* Dark mode redesign only */
+/* This file changes only existing dark mode. It does not add any page. */
+
+body.dark-mode {
+  background: linear-gradient(135deg, #2f303d 0%, #252633 45%, #1b1c28 100%) !important;
+  color: #ffffff !important;
+}
+
+/* Page backgrounds */
+body.dark-mode .admin-page,
+body.dark-mode .company-page,
+body.dark-mode .sp-page {
+  background:
+    radial-gradient(circle at top left, rgba(80, 90, 255, 0.12), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.08), transparent 30%),
+    linear-gradient(135deg, #2f303d 0%, #252633 45%, #1b1c28 100%) !important;
+}
+
+/* Main content area */
+body.dark-mode .admin-main,
+body.dark-mode .company-main,
+body.dark-mode .sp-main {
+  background:
+    radial-gradient(circle at top right, rgba(79, 124, 255, 0.09), transparent 28%),
+    linear-gradient(145deg, #0d0e18 0%, #10111f 50%, #171827 100%) !important;
+}
+
+/* Sidebar dark */
+body.dark-mode .admin-sidebar,
+body.dark-mode .company-sidebar,
+body.dark-mode .sdbar-wrap {
+  background: linear-gradient(180deg, #171824 0%, #12131d 55%, #0d0e17 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 10px 0 35px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Topbars */
+body.dark-mode .admin-topbar,
+body.dark-mode .company-topbar,
+body.dark-mode .tpbar-wrap {
+  background: linear-gradient(145deg, rgba(34, 35, 48, 0.96), rgba(25, 26, 38, 0.96)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Cards and panels */
+body.dark-mode .admin-card,
+body.dark-mode .company-card,
+body.dark-mode .sp-card,
+body.dark-mode .admin-row-card,
+body.dark-mode .company-row-card,
+body.dark-mode .admin-detail-block,
+body.dark-mode .admin-doc-paper,
+body.dark-mode .admin-ring-card,
+body.dark-mode .admin-skill-card,
+body.dark-mode .admin-stat-progress-card,
+body.dark-mode .admin-stat-side-card,
+body.dark-mode .company-preview-box,
+body.dark-mode .company-summary-card,
+body.dark-mode .dash-panel,
+body.dark-mode .dash-stat-card,
+body.dark-mode .dash-profile-box,
+body.dark-mode .offers-card,
+body.dark-mode .offers-detail-card,
+body.dark-mode .offers-recommendation-panel,
+body.dark-mode .offers-match-panel,
+body.dark-mode .app-card,
+body.dark-mode .notif-card,
+body.dark-mode .notif-summary-card,
+body.dark-mode .profile-card,
+body.dark-mode .profile-top-summary,
+body.dark-mode .profile-completion-box,
+body.dark-mode .profile-experience-card,
+body.dark-mode .preview-card {
+  background: linear-gradient(145deg, rgba(34, 35, 48, 0.96), rgba(25, 26, 38, 0.96)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.32) !important;
+  backdrop-filter: blur(18px) !important;
+}
+
+/* Main text white */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode strong,
+body.dark-mode label,
+body.dark-mode .admin-section-title,
+body.dark-mode .company-section-title,
+body.dark-mode .sp-title h1,
+body.dark-mode .tpbar-greeting h2,
+body.dark-mode .admin-stat-value,
+body.dark-mode .company-stat-value,
+body.dark-mode .dash-stat h3,
+body.dark-mode .dash-panel-head h3,
+body.dark-mode .offers-card-title,
+body.dark-mode .app-card-title,
+body.dark-mode .notif-title-row h3,
+body.dark-mode .profile-section-heading h3,
+body.dark-mode .admin-row-title h3,
+body.dark-mode .company-row-title h3,
+body.dark-mode .admin-table th,
+body.dark-mode .admin-table td {
+  color: #ffffff !important;
+}
+
+/* Secondary text */
+body.dark-mode p,
+body.dark-mode small,
+body.dark-mode .admin-section-subtitle,
+body.dark-mode .company-section-subtitle,
+body.dark-mode .sp-title p,
+body.dark-mode .tpbar-greeting span,
+body.dark-mode .admin-meta,
+body.dark-mode .company-meta,
+body.dark-mode .offers-meta,
+body.dark-mode .app-meta,
+body.dark-mode .notif-body,
+body.dark-mode .profile-help-text,
+body.dark-mode .admin-stat-label,
+body.dark-mode .company-stat-label {
+  color: #aeb4c4 !important;
+}
+
+/* Inputs and filters */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select,
+body.dark-mode .admin-search,
+body.dark-mode .admin-search-inline,
+body.dark-mode .company-search-inline,
+body.dark-mode .company-input,
+body.dark-mode .company-textarea,
+body.dark-mode .offers-searchbox,
+body.dark-mode .app-search,
+body.dark-mode .ui-searchbox,
+body.dark-mode .ui-filter-field input,
+body.dark-mode .ui-filter-field select {
+  background: #191a26 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #747b91 !important;
+}
+
+/* Sidebar links */
+body.dark-mode .admin-nav-item,
+body.dark-mode .company-nav-item,
+body.dark-mode .sdbar-link {
+  color: #c8cedd !important;
+}
+
+body.dark-mode .admin-nav-item:hover,
+body.dark-mode .company-nav-item:hover,
+body.dark-mode .sdbar-link:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #ffffff !important;
+}
+
+/* Active sidebar item like the reference image */
+body.dark-mode .admin-nav-item.active,
+body.dark-mode .company-nav-item.active,
+body.dark-mode .sdbar-link.active {
+  background: #f4f5fb !important;
+  color: #11121c !important;
+  box-shadow: 0 10px 28px rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark-mode .admin-nav-item.active *,
+body.dark-mode .company-nav-item.active *,
+body.dark-mode .sdbar-link.active * {
+  color: #11121c !important;
+}
+
+/* Buttons */
+body.dark-mode .admin-btn,
+body.dark-mode .company-btn,
+body.dark-mode .sp-btn-primary {
+  background: linear-gradient(135deg, #4f7cff 0%, #7c5cff 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 28px rgba(79, 124, 255, 0.28) !important;
+}
+
+body.dark-mode .admin-btn-light,
+body.dark-mode .company-btn-light,
+body.dark-mode .sp-btn-secondary,
+body.dark-mode .ui-reset-btn {
+  background: #1b1c29 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+/* Tables and rows */
+body.dark-mode .dash-table-head,
+body.dark-mode .dash-table-row,
+body.dark-mode .company-table-head,
+body.dark-mode .company-table-row,
+body.dark-mode .admin-table {
+  background: rgba(18, 19, 29, 0.75) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Chips / tags */
+body.dark-mode .admin-chip,
+body.dark-mode .company-chip,
+body.dark-mode .sp-chip,
+body.dark-mode .skill-pill {
+  background: rgba(79, 124, 255, 0.14) !important;
+  color: #dbe6ff !important;
+  border: 1px solid rgba(79, 124, 255, 0.22) !important;
+}
+
+/* Accent gradients */
+body.dark-mode .admin-card::before,
+body.dark-mode .sp-card::before,
+body.dark-mode .dash-progress-fill,
+body.dark-mode .admin-progress-fill,
+body.dark-mode .admin-bar-fill {
+  background: linear-gradient(90deg, #4f7cff 0%, #b15cff 50%, #22c55e 100%) !important;
+}
+
+/* =====================================================
+   FIXES FOR REMAINING DARK MODE PAGES
+   student notification + student profile preview
+   company candidates + admin statistics
+   ===================================================== */
+
+/* Student notifications */
+body.dark-mode .notif-header,
+body.dark-mode .notif-summary-card,
+body.dark-mode .notif-card {
+  background: linear-gradient(145deg, rgba(33, 34, 47, 0.96), rgba(20, 21, 31, 0.96)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.dark-mode .notif-card.unread {
+  background: linear-gradient(145deg, rgba(34, 57, 88, 0.48), rgba(22, 31, 40, 0.96)) !important;
+  border-color: rgba(79, 124, 255, 0.22) !important;
+}
+
+body.dark-mode .notif-summary-card strong,
+body.dark-mode .notif-title-row h3,
+body.dark-mode .notif-body p {
+  color: #ffffff !important;
+}
+
+body.dark-mode .notif-summary-card span,
+body.dark-mode .notif-body span,
+body.dark-mode .notif-category {
+  color: #aeb4c4 !important;
+}
+
+body.dark-mode .notif-icon {
+  background: linear-gradient(135deg, #162033, #1c3353) !important;
+  color: #9bc7ff !important;
+}
+
+body.dark-mode .notif-category {
+  background: rgba(79, 124, 255, 0.16) !important;
+  border: 1px solid rgba(79, 124, 255, 0.24) !important;
+}
+
+body.dark-mode .app-filter-btn {
+  background: #171825 !important;
+  color: #c8cedd !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+}
+
+body.dark-mode .app-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .app-filter-btn.active {
+  background: linear-gradient(135deg, #1e8a72, #156c59) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+/* Student profile preview */
+body.dark-mode .preview-card,
+body.dark-mode .preview-card-wrap,
+body.dark-mode .preview-header,
+body.dark-mode .preview-section,
+body.dark-mode .preview-experience-card {
+  background: linear-gradient(145deg, rgba(33, 34, 47, 0.96), rgba(20, 21, 31, 0.96)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.dark-mode .preview-header {
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark-mode .preview-photo-box {
+  background: linear-gradient(145deg, #111827, #1f2937) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark-mode .preview-photo-placeholder {
+  color: #ffffff !important;
+}
+
+body.dark-mode .preview-main-info h2,
+body.dark-mode .preview-section h3,
+body.dark-mode .preview-experience-head strong,
+body.dark-mode .preview-info-grid strong {
+  color: #ffffff !important;
+}
+
+body.dark-mode .preview-main-info p,
+body.dark-mode .preview-section p,
+body.dark-mode .preview-experience-head p,
+body.dark-mode .preview-diploma,
+body.dark-mode .preview-info-grid p,
+body.dark-mode .preview-links p {
+  color: #aeb4c4 !important;
+}
+
+body.dark-mode .preview-tag {
+  background: rgba(79, 124, 255, 0.16) !important;
+  color: #dbe6ff !important;
+  border: 1px solid rgba(79, 124, 255, 0.24) !important;
+}
+
+body.dark-mode .preview-experience-head span {
+  background: #1a1d2b !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark-mode .preview-links a,
+body.dark-mode .preview-diploma a {
+  color: #8ec5ff !important;
+}
+
+/* Company candidates */
+body.dark-mode .company-candidates-page .ui-searchbox,
+body.dark-mode .company-candidates-page .ui-reset-btn {
+  background: linear-gradient(145deg, rgba(31, 32, 44, 0.96), rgba(19, 20, 31, 0.96)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .company-candidates-page .ui-searchbox input {
+  color: #ffffff !important;
+}
+
+body.dark-mode .company-candidates-page .ui-searchbox input::placeholder {
+  color: #7e879e !important;
+}
+
+body.dark-mode .company-candidates-page .company-filter-btn {
+  background: #171825 !important;
+  color: #c8cedd !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark-mode .company-candidates-page .company-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .company-candidates-page .company-filter-btn.active {
+  background: #f4f5fb !important;
+  color: #11121c !important;
+  border-color: transparent !important;
+}
+
+body.dark-mode .company-row-title h3 {
+  color: #ffffff !important;
+}
+
+body.dark-mode .company-meta span {
+  color: #aeb4c4 !important;
+}
+
+body.dark-mode .company-candidates-page .company-tags span,
+body.dark-mode .company-candidates-page .company-candidate-tags span,
+body.dark-mode .company-candidate-modal .company-tags span,
+body.dark-mode .company-candidate-modal .company-candidate-tags span {
+  background: rgba(79, 124, 255, 0.14) !important;
+  color: #dbe6ff !important;
+  border: 1px solid rgba(79, 124, 255, 0.24) !important;
+}
+
+body.dark-mode .company-candidate-modal-backdrop {
+  background: rgba(5, 6, 12, 0.76) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+body.dark-mode .company-candidate-modal {
+  background: linear-gradient(145deg, rgba(31, 32, 44, 0.98), rgba(19, 20, 31, 0.98)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.52) !important;
+}
+
+body.dark-mode .company-candidate-modal-eyebrow {
+  color: #9fb0c8 !important;
+}
+
+body.dark-mode .company-candidate-modal-title,
+body.dark-mode .company-candidate-modal .company-card h3,
+body.dark-mode .company-candidate-modal .company-card h4 {
+  color: #ffffff !important;
+}
+
+body.dark-mode .company-candidate-modal .company-card p,
+body.dark-mode .company-candidate-modal-muted {
+  color: #aeb4c4 !important;
+}
+
+/* Admin statistics */
+body.dark-mode .admin-stats-pill {
+  background: rgba(79, 124, 255, 0.16) !important;
+  color: #dbe6ff !important;
+  border: 1px solid rgba(79, 124, 255, 0.24) !important;
+}
+
+body.dark-mode .admin-ring-label {
+  color: #ffffff !important;
+}
+
+body.dark-mode .admin-ring-sublabel,
+body.dark-mode .admin-ring-card-subtitle {
+  color: #aeb4c4 !important;
+}
+
+body.dark-mode .admin-stats-section-pill {
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark-mode .admin-stats-section-pill-green {
+  background: rgba(34, 197, 94, 0.14) !important;
+  color: #d7ffe5 !important;
+  border-color: rgba(34, 197, 94, 0.2) !important;
+}
+
+body.dark-mode .admin-stats-section-pill-purple {
+  background: rgba(139, 92, 246, 0.14) !important;
+  color: #ede9fe !important;
+  border-color: rgba(139, 92, 246, 0.22) !important;
+}
+
+body.dark-mode .admin-stats-empty {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px dashed rgba(255, 255, 255, 0.08) !important;
+  color: #aeb4c4 !important;
+}
+
+body.dark-mode .admin-stats-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+body.dark-mode .admin-stats-highlight-card {
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02) !important;
+}
+
+body.dark-mode .admin-stats-highlight-card-green {
+  background: linear-gradient(145deg, rgba(34, 197, 94, 0.16), rgba(18, 19, 29, 0.96)) !important;
+}
+
+body.dark-mode .admin-stats-highlight-card-blue {
+  background: linear-gradient(145deg, rgba(59, 130, 246, 0.18), rgba(18, 19, 29, 0.96)) !important;
+}
+
+body.dark-mode .admin-stats-highlight-card-red {
+  background: linear-gradient(145deg, rgba(244, 63, 94, 0.16), rgba(18, 19, 29, 0.96)) !important;
+}
+
+body.dark-mode .admin-stats-highlight-label {
+  color: #9fb0c8 !important;
+}
+
+body.dark-mode .admin-stats-highlight-value {
+  color: #ffffff !important;
+}
+
+body.dark-mode .admin-stats-highlight-text {
+  color: #d1d5db !important;
+}
+/* =====================================================
+   FINAL FIX: Company Candidates dark mode
+   ===================================================== */
+
+body.dark-mode .company-candidates-page {
+  color: #ffffff !important;
+}
+
+/* Search / reset area */
+body.dark-mode .company-candidates-page .ui-toolbar,
+body.dark-mode .company-candidates-page .ui-searchbox,
+body.dark-mode .company-candidates-page .ui-filter-grid,
+body.dark-mode .company-candidates-page .ui-reset-btn {
+  background: linear-gradient(145deg, #20212d 0%, #151622 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.dark-mode .company-candidates-page .ui-toolbar {
+  padding: 18px !important;
+  border-radius: 22px !important;
+  align-items: center !important;
+}
+
+body.dark-mode .company-candidates-page .ui-searchbox input {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .company-candidates-page .ui-searchbox input::placeholder {
+  color: #8f98ad !important;
+}
+
+body.dark-mode .company-candidates-page .ui-reset-btn {
+  color: #ffffff !important;
+}
+
+/* Filter buttons: All / Accepted / Pending / Interview / Rejected */
+body.dark-mode .company-candidates-page .company-filter-row {
+  margin-top: 18px !important;
+}
+
+body.dark-mode .company-candidates-page .company-filter-btn {
+  background: #1b1c29 !important;
+  color: #c8cedd !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: none !important;
+}
+
+body.dark-mode .company-candidates-page .company-filter-btn.active {
+  background: linear-gradient(135deg, #0f8f72 0%, #10b981 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 12px 26px rgba(16, 185, 129, 0.22) !important;
+}
+
+/* Candidate cards */
+body.dark-mode .company-candidates-page .company-row-card {
+  background: linear-gradient(145deg, #20212d 0%, #151622 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.30) !important;
+}
+
+body.dark-mode .company-candidates-page .company-row-card:hover {
+  background: linear-gradient(145deg, #252638 0%, #181a28 100%) !important;
+  border-color: rgba(79, 124, 255, 0.22) !important;
+}
+
+body.dark-mode .company-candidates-page .company-row-title h3 {
+  color: #ffffff !important;
+}
+
+body.dark-mode .company-candidates-page .company-meta,
+body.dark-mode .company-candidates-page .company-meta span {
+  color: #aeb4c4 !important;
+}
+
+/* Candidate skill chips */
+body.dark-mode .company-candidates-page .company-tags span,
+body.dark-mode .company-candidates-page .company-candidate-tags span {
+  background: rgba(79, 124, 255, 0.16) !important;
+  color: #dbe6ff !important;
+  border: 1px solid rgba(79, 124, 255, 0.24) !important;
+}
+
+/* View / Decision buttons */
+body.dark-mode .company-candidates-page .company-btn-light {
+  background: #1b1c29 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: none !important;
+}
+
+body.dark-mode .company-candidates-page .company-btn-light:hover {
+  background: rgba(79, 124, 255, 0.18) !important;
+  color: #ffffff !important;
+  border-color: rgba(79, 124, 255, 0.28) !important;
+}
+
+/* Decision dropdown */
+body.dark-mode .company-candidates-page .company-decision-menu {
+  background: #191a26 !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+}
+
+body.dark-mode .company-candidates-page .company-decision-menu-header {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark-mode .company-candidates-page .company-decision-menu-label,
+body.dark-mode .company-candidates-page .company-decision-title {
+  color: #ffffff !important;
+}
+
+body.dark-mode .company-candidates-page .company-decision-menu-text,
+body.dark-mode .company-candidates-page .company-decision-subtext {
+  color: #aeb4c4 !important;
+}
+
+body.dark-mode .company-candidates-page .company-decision-item {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .company-candidates-page .company-decision-item:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Status badges inside company candidates */
+body.dark-mode .company-candidates-page .ui-status {
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+body.dark-mode .company-candidates-page .ui-status.warning,
+body.dark-mode .company-candidates-page .ui-status.pending {
+  background: rgba(245, 158, 11, 0.16) !important;
+  color: #fcdca3 !important;
+}
+
+body.dark-mode .company-candidates-page .ui-status.positive,
+body.dark-mode .company-candidates-page .ui-status.accepted {
+  background: rgba(34, 197, 94, 0.16) !important;
+  color: #bbf7d0 !important;
+}
+
+body.dark-mode .company-candidates-page .ui-status.danger,
+body.dark-mode .company-candidates-page .ui-status.rejected {
+  background: rgba(244, 63, 94, 0.16) !important;
+  color: #fecdd3 !important;
+}
+
+body.dark-mode .company-candidates-page .ui-status.neutral,
+body.dark-mode .company-candidates-page .ui-status.interview {
+  background: rgba(79, 124, 255, 0.16) !important;
+  color: #dbe6ff !important;
+}
+
+/* Candidate modal if you click View */
+body.dark-mode .company-candidate-modal-backdrop {
+  background: rgba(5, 6, 12, 0.78) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+body.dark-mode .company-candidate-modal {
+  background: linear-gradient(145deg, #20212d 0%, #151622 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55) !important;
+}
+
+body.dark-mode .company-candidate-modal h2,
+body.dark-mode .company-candidate-modal h3,
+body.dark-mode .company-candidate-modal h4 {
+  color: #ffffff !important;
+}
+
+body.dark-mode .company-candidate-modal p,
+body.dark-mode .company-candidate-modal .company-candidate-modal-muted,
+body.dark-mode .company-candidate-modal-eyebrow {
+  color: #aeb4c4 !important;
+}
+
+body.dark-mode .company-candidate-modal .company-card {
+  background: linear-gradient(145deg, #242533 0%, #181a27 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
